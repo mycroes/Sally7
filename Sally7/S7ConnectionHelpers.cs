@@ -89,9 +89,10 @@ namespace Sally7
                 dataItem.Count = dataItem.TransportSize.IsSizeInBytes() ? length : length << 3;
 
                 length += 4; // Add sizeof(DataItem)
-                if ((length & 1) == 1)        // bit-hack for length % 2 == 1
+                // Odd lengths are padded to an even length, except for the last item.
+                if ((length & 1) == 1 && i < dataItems.Length - 1)        // bit-hack for length % 2 == 1
                 {
-                    data[++length] = 0;
+                    data[length++] = 0;
                 }
                 dataLength += length;
 
